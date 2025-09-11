@@ -12,7 +12,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::all();
+        $products = Product::orderBy('precio', 'asc')->get();
         return view('product.index')->with('products', $products);
     }
 
@@ -42,32 +42,42 @@ class ProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Product $item)
     {
-        return view('product.show');
+        return view('product.show')->with('product', $item);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Product $item)
     {
-        return view('product.edit');
+        return view('product.edit')->with('product', $item);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Product $item)
     {
-        //
+        $product = $item;
+        $product->nombre = $request->input('nombre');
+        $product->precio = $request->input('precio');
+        $product->stocks = $request->input('stocks');
+
+        $product->save();
+
+        $request->session()->flash('status', 'Producto Actualizado Correctamente');
+        return to_route('product.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, Product $item)
     {
-        //
+        Product::destroy($item->id);
+        $request->session()->flash('status', 'Producto Eliminado Correctamente');
+        return to_route('product.index');
     }
 }

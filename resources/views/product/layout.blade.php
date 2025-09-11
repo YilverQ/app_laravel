@@ -5,6 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>@yield('title', 'Inicio de mi página web')</title>
 
+	<link rel="stylesheet" type="text/css" href="{{ asset('css/estilos.css') }}">
 	@yield('estilos')
 </head>
 <body>
@@ -20,5 +21,7 @@
 		<p>Página creada por el CENAMEC</p>
 		<p>Software Libre</p>
 	</footer>
+
+
 </body>
 </html>

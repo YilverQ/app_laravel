@@ -1,0 +1,17 @@
+.box-caja-producto{
+	display: flex;
+	flex-wrap: wrap;
+	align-content: center;
+	justify-content: center;
+	gap: 20px;
+}
+
+.caja-producto{
+	padding: 20px;
+	border-radius: 10px;
+	background: #1d7ac4;
+}
+
+.img-wallpaper{
+	width: 200px;
+}
